@@ -8,7 +8,7 @@
 ![Dependencies](https://img.shields.io/badge/dependencies-none-success.svg?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-web%20%2F%20client--side-lightgrey.svg?style=flat-square)
 
-[Live Demo](https://envharu.github.io/ascii-studio/) · [Report Bug](https://github.com/EnvHaru/ascii-studio/issues) · [Request Feature](https://github.com/EnvHaru/ascii-studio/issues)
+[Live Demo](https://env-team-dev.github.io/ascii-studio/) · [Report Bug](https://github.com/Env-Team-Dev/ascii-studio/issues) · [Request Feature](https://github.com/Env-Team-Dev/ascii-studio/issues)
 
 </div>
 
