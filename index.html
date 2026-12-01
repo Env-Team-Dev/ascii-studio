@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ascii-studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>ascii-studio</h1>
+        <span class="tag">offline / client-side</span>
+      </div>
+      <div class="export-bar">
+        <button id="copyBtn" disabled>Copy Text</button>
+        <button id="txtBtn" disabled>.TXT</button>
+        <button id="pngBtn" disabled>.PNG</button>
+        <button id="recBtn" disabled>Record .WEBM</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*,video/*" hidden />
+          <p>Drop image or video here</p>
+          <span>or click to browse</span>
+        </div>
+
+        <div class="control-group">
+          <label for="charsetSelect">Character Set</label>
+          <select id="charsetSelect">
+            <option value="standard">Standard (@%#*+=-:. )</option>
+            <option value="detailed">Detailed ($@B%8&WM#...)</option>
+            <option value="blocks">Blocks (█▓▒░ )</option>
+            <option value="matrix">Binary / Matrix (10 )</option>
+            <option value="minimal">Minimal (#+-. )</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="themeSelect">Color Palette</label>
+          <select id="themeSelect">
+            <option value="mono-dark">Monochrome (White on Black)</option>
+            <option value="mono-light">Paper (Black on White)</option>
+            <option value="original">Original RGB</option>
+            <option value="matrix">Phosphor Green</option>
+            <option value="amber">Amber Terminal</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="colsRange">Resolution (Cols)</label>
+            <span id="colsVal">120</span>
+          </div>
+          <input type="range" id="colsRange" min="40" max="260" value="120" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="contrastRange">Contrast</label>
+            <span id="contrastVal">0</span>
+          </div>
+          <input type="range" id="contrastRange" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="brightnessRange">Brightness</label>
+            <span id="brightnessVal">0</span>
+          </div>
+          <input type="range" id="brightnessRange" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="fontSizeRange">Export Font Size</label>
+            <span id="fontSizeVal">10px</span>
+          </div>
+          <input type="range" id="fontSizeRange" min="6" max="18" value="10" />
+        </div>
+
+        <div class="toggles">
+          <label class="checkbox">
+            <input type="checkbox" id="invertCheck" />
+            <span>Invert Luminance</span>
+          </label>
+        </div>
+
+        <div class="video-controls" id="videoControls" hidden>
+          <button id="playPauseBtn">Pause</button>
+          <button id="muteBtn">Unmute</button>
+        </div>
+      </aside>
+
+      <section class="viewport">
+        <div class="empty-state" id="emptyState">
+          <pre>
+   ___   _____ ______________
+  / _ | / ___// ___/  _/  _/
+ / __ | \__ \/ /__ _/ /_/ /  
+/_/ |_|/____/\___//___/___/  
+          </pre>
+          <p>No media loaded. Select a local file to begin.</p>
+        </div>
+        <canvas id="outCanvas" hidden></canvas>
+      </section>
+    </div>
+  </div>
+
+  <canvas id="workCanvas" hidden></canvas>
+  <video id="srcVideo" loop muted playsinline hidden></video>
+
+  <script src="app.js"></script>
+</body>
+</html>
